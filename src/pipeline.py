@@ -27,7 +27,6 @@ def run_pipeline() -> None:
     products = clean_columns(pd.read_csv(RAW_DIR / "da_product_catalogue.csv"))
     customers = clean_columns(pd.read_csv(RAW_DIR / "da_customer_profiles.csv"))
 
-    # Standardize string columns and parse dates
     for df in (orders, products, customers):
         for col in df.select_dtypes(include="object").columns:
             df[col] = df[col].astype(str).str.strip()
@@ -45,21 +44,9 @@ def run_pipeline() -> None:
         customers["last_purchase_date"], errors="coerce"
     )
 
-    # Save cleaned tables
     orders.to_csv(PROC_DIR / "orders_clean.csv", index=False)
     products.to_csv(PROC_DIR / "products_clean.csv", index=False)
     customers.to_csv(PROC_DIR / "customers_clean.csv", index=False)
-
-    # Compute baseline metrics
-    total_orders = int(len(orders))
-    total_revenue_inr = round(float(orders["total_value_inr"].sum()), 2)
-    total_quantity_units = int(orders["quantity_units"].sum())
-    avg_order_value_inr = round(float(orders["total_value_inr"].mean()), 2)
-    unique_buyers = int(orders["buyer_id"].nunique())
-    unique_sellers = int(orders["seller_id"].nunique())
-    on_time_rate = round(float(orders["on_time_delivery"].mean() * 100), 2)
-    avg_delivery_days = round(float(orders["delivery_days"].mean()), 2)
-    return_anomaly_rows = int(orders["return_exceeds_qty_flag"].sum())
 
     monthly_summary = (
         orders.groupby("order_month", as_index=False)
@@ -104,15 +91,15 @@ def run_pipeline() -> None:
             "max_order_date": str(orders["order_date"].max().date()),
         },
         "orders_kpis": {
-            "total_orders": total_orders,
-            "total_revenue_inr": total_revenue_inr,
-            "total_quantity_units": total_quantity_units,
-            "avg_order_value_inr": avg_order_value_inr,
-            "unique_buyers": unique_buyers,
-            "unique_sellers": unique_sellers,
-            "on_time_delivery_pct": on_time_rate,
-            "avg_delivery_days": avg_delivery_days,
-            "return_exceeds_qty_rows": return_anomaly_rows,
+            "total_orders": int(len(orders)),
+            "total_revenue_inr": round(float(orders["total_value_inr"].sum()), 2),
+            "total_quantity_units": int(orders["quantity_units"].sum()),
+            "avg_order_value_inr": round(float(orders["total_value_inr"].mean()), 2),
+            "unique_buyers": int(orders["buyer_id"].nunique()),
+            "unique_sellers": int(orders["seller_id"].nunique()),
+            "on_time_delivery_pct": round(float(orders["on_time_delivery"].mean() * 100), 2),
+            "avg_delivery_days": round(float(orders["delivery_days"].mean()), 2),
+            "return_exceeds_qty_rows": int(orders["return_exceeds_qty_flag"].sum()),
         },
         "catalogue_kpis": {
             "total_products": int(len(products)),
