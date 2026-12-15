@@ -1,0 +1,28 @@
+{
+  "date_range": {
+    "min_order_date": "2023-01-02",
+    "max_order_date": "2024-12-31"
+  },
+  "orders_kpis": {
+    "total_orders": 600,
+    "total_revenue_inr": 3968829214.2,
+    "total_quantity_units": 1509070,
+    "avg_order_value_inr": 6614715.36,
+    "unique_buyers": 187,
+    "unique_sellers": 80,
+    "on_time_delivery_pct": 77.5,
+    "avg_delivery_days": 23.49,
+    "return_exceeds_qty_rows": 2
+  },
+  "catalogue_kpis": {
+    "total_products": 50,
+    "categories_count": 5,
+    "total_stock_units": 13857
+  },
+  "customer_profile_kpis": {
+    "total_customers": 200,
+    "cities_count": 6,
+    "churned_count": 6,
+    "profile_total_revenue": 4992621
+  }
+}

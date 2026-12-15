@@ -1,0 +1,7 @@
+city,customers_count,profile_total_orders,profile_total_revenue,churned_customers
+Pune,39,448,1102350,3
+Mumbai,38,483,926771,0
+Hyderabad,34,401,847312,0
+Delhi,34,399,767386,1
+Bangalore,27,278,720507,2
+Chennai,28,298,628295,0
